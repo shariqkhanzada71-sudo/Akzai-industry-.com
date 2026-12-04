@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akzai Digital Hub | Anaya Yameen Khan - Web, AI Video Ads & Posters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0b192c, #1e3e62);
+            color: #fff;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffbd00;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        nav a:hover {
+            color: #ffbd00;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0b192c 0%, #1e3e62 100%);
+            color: #fff;
+            text-align: center;
+            padding: 75px 20px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        .hero h1 span {
+            color: #ffbd00;
+        }
+        .hero p {
+            font-size: 17px;
+            max-width: 720px;
+            margin: 0 auto 28px;
+            color: #dce4ec;
+        }
+        .btn {
+            background-color: #ffbd00;
+            color: #0b192c;
+            padding: 12px 26px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background-color: #e0a800;
+        }
+        .section {
+            padding: 60px 6%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #0b192c;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: center;
+            border-top: 4px solid #1e3e62;
+        }
+        .card.featured {
+            border-top: 4px solid #ffbd00;
+            transform: scale(1.02);
+        }
+        .card h3 {
+            margin: 12px 0;
+            color: #0b192c;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3e62;
+            margin: 10px 0;
+        }
+        .profile-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            max-width: 900px;
+            margin: 0 auto;
+            border-left: 6px solid #ffbd00;
+        }
+        .badge {
+            display: inline-block;
+            background: #e6f4ea;
+            color: #137333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 4px;
+            border: 1px solid #ceead6;
+        }
+        .cert-list {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+        }
+        .cert-item {
+            background: #f8f9fa;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border-left: 3px solid #1e3e62;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .tender-box {
+            background: #fff;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.09);
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: #0b192c;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .security-note {
+            background: #fff8e1;
+            border-left: 4px solid #ffbd00;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 18px;
+            border-radius: 4px;
+        }
+        .live-board {
+            max-width: 720px;
+            margin: 30px auto 0;
+        }
+        .board-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid #137333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        footer {
+            background: #0b192c;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 26px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AKZAI DIGITAL HUB</div>
+        <nav>
+            <a href="#about">Founder Profile</a>
+            <a href="#services">Services</a>
+            <a href="#packages">Starter Rates</a>
+            <a href="#portfolio">Samples</a>
+            <a href="#tender">Order / Tender</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Websites, AI Video Ads & Posters <span>Aik Hi Jagah!</span></h1>
+        <p>Apne business, dukan, app ya brand ko online chamkayein. Hum banate hain modern websites, attractive video ads aur posters — bohat hi munasib starter rates par!</p>
+        <a href="#tender" class="btn">Abhi Order / Tender Submit Karein</a>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">Founder & Creative Director Profile</h2>
+        <p class="section-subtitle">Certified Web Creator, Digital Marketer & AI Ad Specialist</p>
+        <div class="profile-box">
+            <h3 style="color:#0b192c; font-size:22px;">Anaya Yameen Khan</h3>
+            <p style="color:#1e3e62; font-weight:700; margin-bottom:10px;">Founder – Akzai Digital Hub</p>
+            <p style="margin-bottom:15px;">Main aik passionate Web Developer aur AI Ad Creator hoon jo chotay aur baray businesses ko online grow karne mein madad deti hoon. Websites banane se lekar AI video ads, posters aur online promotion tak har kaam safai aur cyber safety ke sath mukammal kiya jata hai.</p>
+            
+            <div>
+                <span class="badge">✔ Full Stack Web Development (Cursa)</span>
+                <span class="badge">✔ WordPress Basic to Advanced (Cursa)</span>
+                <span class="badge">✔ Machine Learning & AI Basics (Cursa)</span>
+                <span class="badge">✔ Data Analytics (Cursa)</span>
+                <span class="badge">✔ Cyber Security Foundations (Coursera)</span>
+            </div>
+
+            <div class="cert-list">
+                <div class="cert-item">🌐 Custom HTML & GitHub Websites</div>
+                <div class="cert-item">🎬 AI Video Ads & Voiceover Creation</div>
+                <div class="cert-item">🎨 Promotional Posters & Web Banners</div>
+                <div class="cert-item">🔒 Safe & Verified Anti-Fraud Process</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section" style="background-color:#eaf0f6;">
+        <h2 class="section-title">Hamari Services</h2>
+        <p class="section-subtitle">Aapki har digital zaroorat ka mukammal hal</p>
+        <div class="grid">
+            <div class="card">
+                <h3>🌐 Custom Website Creation</h3>
+                <p>Shops, schools, clinics aur businesses ke liye fast, mobile-friendly websites jo GitHub par muft host ho saktin hain.</p>
+            </div>
+            <div class="card">
+                <h3>🎬 AI Video Ads Production</h3>
+                <p>YouTube Shorts, TikTok, Reels aur websites ke liye professional voiceover ke sath promotional video ads.</p>
+            </div>
+            <div class="card">
+                <h3>🎨 Poster & Banner Design</h3>
+                <p>Social media posts, flyers aur website banners jo customers ki tawajjo foran khinch lein.</p>
+            </div>
+            <div class="card">
+                <h3>📢 Ad Placement & Promotion</h3>
+                <p>Aapke ads aur posters ko doosri websites aur pages par laga kar aapke brand ki reach barhana.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages" class="section">
+        <h2 class="section-title">Budget-Friendly Starter Packages</h2>
+        <p class="section-subtitle">Naye businesses ke liye khaas kam rates (Launch Offer)</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Basic Ad / Poster</h3>
+                <div class="price">Rs. 1,000</div>
+                <p>✔ 1 Promotional Poster Design</p>
+                <p>✔ Ya 1 Short AI Video Ad (15 Sec)</p>
+                <p>✔ Fast Delivery (24–48 Hours)</p>
+                <br>
+                <button class="btn" onclick="selectPkg('Basic Ad / Poster (Rs. 1,000)')">Select Karein</button>
+            </div>
+            <div class="card featured">
+                <h3>Website + Ad Combo ⭐</h3>
+                <div class="price">Rs. 1,500</div>
+                <p>✔ 1 Complete Business Website (HTML)</p>
+                <p>✔ 1 Promotional Poster + Short Ad</p>
+                <p>✔ Free GitHub Live Setup</p>
+                <br>
+                <button class="btn" onclick="selectPkg('Website + Ad Combo (Rs. 1,500)')">Select Karein</button>
+            </div>
+            <div class="card">
+                <h3>Custom Tender / Project</h3>
+                <div class="price">Flexible Budget</div>
+                <p>✔ Multi-Page Website / WordPress</p>
+                <p>✔ Multiple Video Ads & Posters</p>
+                <p>✔ Client Ke Budget Ke Mutabiq</p>
+                <br>
+                <button class="btn" onclick="selectPkg('Custom Tender / Project')">Tender Dein</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section" style="background-color:#eaf0f6;">
+        <h2 class="section-title">Hamara Live Kaam (Portfolio)</h2>
+        <p class="section-subtitle">Khud check karein hamare banaye hue projects</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Akzai Industry Website</h3>
+                <p>Online Property & Matrimonial Listing Portal (Live on GitHub).</p>
+                <br>
+                <a href="https://shariqkhanzada71-sudo.github.io/Akzai-industry-/" target="_blank" class="btn">Website Dekhein</a>
+            </div>
+            <div class="card">
+                <h3>Akzai Promotional Video Ad</h3>
+                <p>Full HD AI Video Ad with Urdu Voiceover & Call-to-Action.</p>
+                <br>
+                <a href="https://youtube.com/shorts/_cx98neUadA" target="_blank" class="btn">Video Ad Dekhein</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tender" class="section">
+        <h2 class="section-title">Online Order / Tender Submit Karein</h2>
+        <p class="section-subtitle">Apni requirement aur files bhejein — hamari team email par foran rabta karegi</p>
+        <div class="tender-box">
+            <div class="security-note">
+                <strong>🔒 Safe & Transparent Policy:</strong> Hum sirf 100% qanooni (legal) businesses ke sath kaam karte hain. Kaam shuru karne ke liye <strong>50% Advance</strong> aur mukammal hone par <strong>50% Payment</strong> li jati hai.
+            </div>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Aapka Naam / Company Ka Naam *</label>
+                    <input type="text" id="clientName" placeholder="Maslan: Ali Traders" required>
+                </div>
+                <div class="form-group">
+                    <label>Aapka Email Address *</label>
+                    <input type="email" id="clientEmail" placeholder="client@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Service / Package Chunein *</label>
+                    <select id="serviceSelect">
+                        <option value="Website + Ad Combo (Rs. 1,500)">Website + Ad Combo (Rs. 1,500)</option>
+                        <option value="Basic Ad / Poster (Rs. 1,000)">Basic Ad / Poster (Rs. 1,000)</option>
+                        <option value="Custom Website Development">Custom Website Development</option>
+                        <option value="AI Video Ad + Poster Campaign">AI Video Ad + Poster Campaign</option>
+                        <option value="Custom Tender / Project">Custom Tender / Project</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Aapka Budget (PKR / USD) *</label>
+                    <input type="text" id="clientBudget" placeholder="Maslan: 1,500 PKR" required>
+                </div>
+                <div class="form-group">
+                    <label>Logo, Tasveer ya Details File Attach Karein (Optional)</label>
+                    <input type="file" id="projectFile">
+                </div>
+                <div class="form-group">
+                    <label>Project / Tender Ki Tafseel *</label>
+                    <textarea id="projectDetails" rows="4" placeholder="Apni website, video ad ya poster ke baray mein likhein..." required></textarea>
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="legalCheck" style="width:auto;" required>
+                    <label for="legalCheck" style="margin:0; font-weight:normal; font-size:13px;">Main tasdeeq karta/karti hoon ke mera project 100% legal hai aur kisi fraud ke liye nahi hai.</label>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Gmail Par Order & File Bhejein</button>
+            </form>
+        </div>
+
+        <div class="live-board" id="liveBoardContainer" style="display:none;">
+            <h3 style="margin-bottom:12px; color:#0b192c;">Aapke Submitted Tenders (Saved on Browser):</h3>
+            <div id="boardList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Akzai Digital Hub</strong> – Founded by Anaya Yameen Khan</p>
+        <p style="font-size:12px; color:#aaa; margin-top:5px;">&copy; 2026 All Rights Reserved. Secured & Hosted on GitHub.</p>
+    </footer>
+
+    <script>
+        function sanitize(str) {
+            var temp = document.createElement('div');
+            temp.textContent = str;
+            return temp.innerHTML;
+        }
+
+        function selectPkg(pkgName) {
+            document.getElementById('serviceSelect').value = pkgName;
+            document.getElementById('tender').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderBoard() {
+            var tenders = JSON.parse(localStorage.getItem('akzai_tenders') || '[]');
+            var container = document.getElementById('liveBoardContainer');
+            var list = document.getElementById('boardList');
+            if (tenders.length > 0) {
+                container.style.display = 'block';
+                list.innerHTML = '';
+                tenders.forEach(function(t) {
+                    list.innerHTML += '<div class="board-item"><strong>' + t.name + '</strong> (' + t.service + ') - Budget: ' + t.budget + '<br><small>' + t.details + '</small></div>';
+                });
+            }
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // YAHAN APNA ASAL GMAIL ADDRESS LIKHEIN
+            var agencyEmail = "apka.email@gmail.com";
+
+            var name = sanitize(document.getElementById('clientName').value);
+            var email = sanitize(document.getElementById('clientEmail').value);
+            var service = sanitize(document.getElementById('serviceSelect').value);
+            var budget = sanitize(document.getElementById('clientBudget').value);
+            var details = sanitize(document.getElementById('projectDetails').value);
+            var fileInput = document.getElementById('projectFile');
+            var fileName = fileInput.files.length > 0 ? fileInput.files[0].name : "Koi file attach nahi ki gayi";
+
+            var tenders = JSON.parse(localStorage.getItem('akzai_tenders') || '[]');
+            tenders.unshift({ name: name, service: service, budget: budget, details: details });
+            localStorage.setItem('akzai_tenders', JSON.stringify(tenders));
+            renderBoard();
+
+            var subject = encodeURIComponent("New Order / Tender: " + service + " - " + name);
+            var body = encodeURIComponent(
+                "Assalam-o-Alaikum Anaya (Akzai Digital Hub),
+
+" +
+                "Naya Order / Tender Details:
+" +
+                "Client / Company: " + name + "
+" +
+                "Client Email: " + email + "
+" +
+                "Selected Service: " + service + "
+" +
+                "Budget: " + budget + "
+" +
+                "Selected File: " + fileName + "
+
+" +
+                "Project Details:
+" + details + "
+
+" +
+                "(Note: Agar aapne file select ki hai toh email bhejne se pehle attach icon daba kar file zaroor lagayein.)"
+            );
+
+            if (fileInput.files.length > 0) {
+                alert("Aapka order save ho gaya hai! Ab Gmail khulega — baraye meharbani apni file (" + fileName + ") email mein attach (📎) kar ke Send daba dein.");
+            }
+
+            window.location.href = "mailto:" + agencyEmail + "?subject=" + subject + "&body=" + body;
+        });
+
+        renderBoard();
+    </script>
+</body>
+</html>
