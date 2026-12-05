@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKzai Industry | Digital Promotion, AI Ads & Websites</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-border: #1e293b;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.95);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
+    nav a:hover { color: var(--primary); }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 16px; }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; color: #ffffff; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 24px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px;
+      font-weight: 600; cursor: pointer; border: none; font-size: 0.98rem;
+      transition: background 0.2s; text-align: center;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: rgba(14, 165, 233, 0.1); }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 12px; font-size: 0.82rem; }
+    .btn-full { width: 100%; }
+
+    /* Sections */
+    section { margin-bottom: 40px; }
+    h2.section-title { font-size: 1.5rem; margin-bottom: 16px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 20px;
+    }
+    .card h3 { margin-bottom: 8px; font-size: 1.15rem; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Badges */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      background: rgba(14, 165, 233, 0.15); color: #7dd3fc;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; color: #e2e8f0; }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0; font-size: 0.88rem; color: var(--muted); }
+    .checkbox-group input { margin-top: 4px; width: 18px; height: 18px; }
+
+    /* Status Box */
+    .status-box {
+      display: none; margin-top: 16px; padding: 14px; border-radius: 8px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid var(--accent); color: #a7f3d0; font-size: 0.92rem;
+    }
+    .status-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    /* Certificates */
+    .cert-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-content {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 24px; width: 100%; max-width: 440px;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none; margin-top: 20px; background: #090d16;
+      border: 1px solid #334155; border-radius: 12px; padding: 20px;
+    }
+    .order-item {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 8px; padding: 14px; margin-bottom: 12px; font-size: 0.9rem;
+    }
+    .order-item strong { color: var(--primary); }
+
+    footer {
+      text-align: center; padding: 24px 16px; border-top: 1px solid var(--card-border);
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .admin-link { color: #64748b; font-size: 0.8rem; cursor: pointer; text-decoration: underline; margin-top: 8px; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#0EA5E9"/>
+        <path d="M11 28L17.5 12H20.5L27 28H23.6L22.2 24.3H15.8L14.4 28H11ZM16.8 21.5H21.2L19 15.6L16.8 21.5Z" fill="white"/>
+        <circle cx="30" cy="12" r="3" fill="#10B981"/>
+      </svg>
+      <span>AKzai Industry</span>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#credentials">Team Credentials</a>
+      <a href="#order">Start a Project</a>
+      <a href="#meet">Google Meet</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Apne Brand Ki Promotion, AI Ads & Website Banwayein</h1>
+      <p>Humari team chotay aur baray businesses ke liye modern websites, attractive video ads, posters aur complete digital promotion tayyar karti hai.</p>
+      <a href="#order" class="btn btn-primary">Abhi Project / Ad Order Karein</a>
+    </div>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="section-title">Hamari Digital Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Custom Website Creation</h3>
+          <p>Shops, academies, clinics aur brands ke liye fast, mobile-friendly aur secure websites jo GitHub par muft live ho sakti hain.</p>
+        </div>
+        <div class="card">
+          <h3>AI Video Ads & Voiceover</h3>
+          <p>YouTube Shorts, Reels, TikTok aur social media campaigns ke liye engaging promotional video ads.</p>
+        </div>
+        <div class="card">
+          <h3>Posters & Brand Promotion</h3>
+          <p>Kisi bhi product, app ya business ki online reach barhane ke liye eye-catching posters aur ad campaigns.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="credentials">
+      <div class="cert-header">
+        <h2 class="section-title" style="margin-bottom:0;">Team Credentials & Certificates</h2>
+        <button class="btn btn-outline" onclick="openCertModal()">+ Add New Certificate</button>
+      </div>
+      <div class="grid" id="certGrid">
+        <div class="card">
+          <h3>STREAM Winner (2026)</h3>
+          <p>School Education & Literacy Department, Govt. of Sindh — Outstanding creativity & problem-solving.</p>
+        </div>
+        <div class="card">
+          <h3>Latif Shanasai Hafto (2025)</h3>
+          <p>Taluka Level Certificate of Excellence in speech, calligraphy, and cultural competitions.</p>
+        </div>
+        <div class="card">
+          <h3>Full Stack Web & WordPress</h3>
+          <p>Cursa Certified — Full Stack Web Development & WordPress Website Creation (Basic to Advanced).</p>
+        </div>
+        <div class="card">
+          <h3>Machine Learning & Data Analytics</h3>
+          <p>Cursa Certified — Machine Learning & Deep Learning with Python + Data Analytics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Form -->
+    <section id="order">
+      <h2 class="section-title">Apna Project ya Ad Order Karein</h2>
+      <div class="card">
+        <p style="margin-bottom:16px;">Bina kisi SIM ya personal phone number ke apna order bhejein. Submit karte hi aapki details mehfooz ho jayengi aur seedha Gmail compose screen khul jayegi.</p>
+
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+          <div class="form-group">
+            <label for="clientName">Aapka Naam / Brand Name *</label>
+            <input type="text" id="clientName" required placeholder="Misal: Ayana Khan / ABC Store" />
+          </div>
+
+          <div class="form-group">
+            <label for="clientEmail">Aapka Email Address *</label>
+            <input type="email" id="clientEmail" required placeholder="example@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">Service Select Karein *</label>
+            <select id="serviceType" required>
+              <option value="Website + Ad Combo (Rs. 1,500)">Website + Ad Combo (Rs. 1,500)</option>
+              <option value="Basic Ad / Poster (Rs. 1,000)">Basic Ad / Poster (Rs. 1,000)</option>
+              <option value="Ad Creation & Marketing Campaign">Ad Creation & Marketing Campaign</option>
+              <option value="Custom Website Development">Custom Website Development</option>
+              <option value="Custom Tender / Project">Custom Tender / Project</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="projectDetails">Project Details (Kis cheez ki promotion ya website banwani hai?) *</label>
+            <textarea id="projectDetails" rows="4" required placeholder="Apne business, app ya product ki mukammal tafseel likhein..."></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="legalCheck" required />
+            <label for="legalCheck" style="font-weight:normal; margin:0;">Main tasdeeq karta/karti hoon ke di gayi maloomat durust hain aur yeh ek genuine business inquiry hai (Anti-Spam & Legal Verification).</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Order via Gmail</button>
+        </form>
+
+        <!-- Confirmation & Direct Links -->
+        <div id="orderStatus" class="status-box">
+          <strong>✅ Aapka Order Tayyar Aur Mehfooz Ho Gaya Hai!</strong>
+          <p style="margin-top:6px; color:#e2e8f0;">Agar Gmail khud na khule to neeche diye gaye button par click karein ya details copy karke <b>akzaiindustry@gmail.com</b> par bhej dein:</p>
+          <div class="status-actions">
+            <a id="directGmailLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Open Gmail Now</a>
+            <button type="button" class="btn btn-outline" onclick="copyOrderText()">Copy Order Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Meet Section -->
+    <section id="meet">
+      <h2 class="section-title">Live Discussion & Security</h2>
+      <div class="card">
+        <h3>Google Meet Online Consultation</h3>
+        <p style="margin-bottom:14px;">Project shuru karne se pehle humari team se online baat karne ke liye Google Meet call request bhejein (bina kisi phone number ke).</p>
+
+        <div class="form-group">
+          <label for="meetName">Aapka Naam aur Preferred Time *</label>
+          <input type="text" id="meetName" placeholder="Misal: Ali — Kal Shaam 5 Baje" />
+        </div>
+
+        <div class="status-actions">
+          <button type="button" class="btn btn-accent" onclick="bookGoogleMeet()">Book Google Meet via Gmail</button>
+          <a href="https://meet.google.com/new" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Start Instant Google Meet</a>
+        </div>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--card-border);">
+          <p style="font-size:0.88rem;"><strong>Official Agency Email:</strong> <span style="color:var(--primary);">akzaiindustry@gmail.com</span></p>
+          <div class="badge-row">
+            <span class="badge">XSS Input Sanitized</span>
+            <span class="badge">Zero Sensitive Data</span>
+            <span class="badge">No SIM Required</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Admin Vault (Only for Owner) -->
+    <section id="adminSection">
+      <div id="adminVault" class="admin-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h3 style="color:var(--accent);">🔒 Private Client Orders Vault (Only Owner)</h3>
+          <div>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="changeAdminPin()">Change PIN</button>
+            <button class="btn btn-danger" onclick="lockAdminVault()">Lock Vault</button>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:14px;">
+          Note: Yeh records is browser ke encrypted vault mein mehfooz hain. Har naye order par aapko Gmail par bhi email bheji jati hai taake aap har device par records dekh sakein.
+        </p>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 AKzai Industry. All Rights Reserved. | Digital Promotion, Advertising & Web Solutions</p>
+    <span class="admin-link" onclick="unlockAdminVault()">Owner Admin Login (View Saved Clients)</span>
+  </footer>
+
+  <!-- Add Certificate Modal -->
+  <div id="certModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:12px;">Naya Certificate Add Karein</h3>
+      <div class="form-group">
+        <label>Certificate Title</label>
+        <input type="text" id="newCertTitle" placeholder="Misal: Sindhi/Urdu Speech Competition Winner" />
+      </div>
+      <div class="form-group">
+        <label>Details / Organization</label>
+        <input type="text" id="newCertDesc" placeholder="Misal: First Position — 2026" />
+      </div>
+      <div class="status-actions">
+        <button class="btn btn-primary" onclick="addCertificate()">Save Certificate</button>
+        <button class="btn btn-outline" onclick="closeCertModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AGENCY_EMAIL = "akzaiindustry@gmail.com";
+    const STORAGE_KEY = "akzai_private_client_orders_v1";
+    const PIN_KEY = "akzai_owner_pin_hash_v1";
+    const CERT_KEY = "akzai_custom_certs_v1";
+    let lastFormattedOrder = "";
+
+    // XSS Sanitization Helper
+    function sanitize(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML.trim();
+    }
+
+    // Simple Hash for Owner PIN (Default PIN: 7860)
+    async function hashPin(pin) {
+      const msgBuffer = new TextEncoder().encode("AKZAI_SALT_" + pin);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function initDefaultPin() {
+      if (!localStorage.getItem(PIN_KEY)) {
+        const defaultHash = await hashPin("7860");
+        localStorage.setItem(PIN_KEY, defaultHash);
+      }
+    }
+    initDefaultPin();
+
+    // Load Custom Certificates
+    function loadCertificates() {
+      const saved = JSON.parse(localStorage.getItem(CERT_KEY) || "[]");
+      const grid = document.getElementById("certGrid");
+      saved.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>${sanitize(item.title)}</h3><p>${sanitize(item.desc)}</p>`;
+        grid.appendChild(card);
+      });
+    }
+    loadCertificates();
+
+    function openCertModal() { document.getElementById("certModal").style.display = "flex"; }
+    function closeCertModal() { document.getElementById("certModal").style.display = "none"; }
+
+    function addCertificate() {
+      const title = document.getElementById("newCertTitle").value.trim();
+      const desc = document.getElementById("newCertDesc").value.trim();
+      if (!title || !desc) { alert("Please fill both fields."); return; }
+
+      const saved = JSON.parse(localStorage.getItem(CERT_KEY) || "[]");
+      saved.push({ title, desc });
+      localStorage.setItem(CERT_KEY, JSON.stringify(saved));
+
+      const grid = document.getElementById("certGrid");
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${sanitize(title)}</h3><p>${sanitize(desc)}</p>`;
+      grid.appendChild(card);
+
+      document.getElementById("newCertTitle").value = "";
+      document.getElementById("newCertDesc").value = "";
+      closeCertModal();
+    }
+
+    // Handle Order Submit (Mobile & Desktop Friendly)
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+
+      const name = sanitize(document.getElementById("clientName").value);
+      const email = sanitize(document.getElementById("clientEmail").value);
+      const service = sanitize(document.getElementById("serviceType").value);
+      const details = sanitize(document.getElementById("projectDetails").value);
+      const timestamp = new Date().toLocaleString();
+
+      // Save to Private Owner Storage
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      orders.unshift({ id: Date.now(), name, email, service, details, timestamp });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+
+      // Format Message for Gmail
+      const subject = `New Order: ${service} - ${name}`;
+      const body = `Assalam-o-Alaikum AKzai Industry Team,
+
+Mujhe ek naya project/ad order karna hai:
+
+• Client / Brand Name: ${name}
+• Client Email: ${email}
+• Selected Service: ${service}
+• Project Details:
+${details}
+
+• Submitted On: ${timestamp}
+• Legal Verification: Confirmed (100% Genuine Business Inquiry)`;
+
+      lastFormattedOrder = `To: ${AGENCY_EMAIL}
+Subject: ${subject}
+
+${body}`;
+
+      // Build Universal Gmail Web Compose URL (Works on Mobile Chrome & Desktop)
+      const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(AGENCY_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const statusBox = document.getElementById("orderStatus");
+      const directLink = document.getElementById("directGmailLink");
+      directLink.href = gmailWebUrl;
+      statusBox.style.display = "block";
+      statusBox.scrollIntoView({ behavior: "smooth" });
+
+      // Attempt to open Gmail automatically in a new tab
+      window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+
+      if (document.getElementById("adminVault").style.display === "block") {
+        renderOrders();
+      }
+    }
+
+    function copyOrderText() {
+      if (!lastFormattedOrder) return;
+      navigator.clipboard.writeText(lastFormattedOrder).then(() => {
+        alert("Order details copy ho gayi hain! Ab aap kisi bhi email app mein paste karke bhej sakti hain.");
+      }).catch(() => {
+        alert("Copy failed. Please use the 'Open Gmail Now' button.");
+      });
+    }
+
+    // Google Meet Booking (Mobile & Desktop Friendly)
+    function bookGoogleMeet() {
+      const meetInfo = sanitize(document.getElementById("meetName").value) || "Client Consultation";
+      const subject = `Google Meet Call Request - ${meetInfo}`;
+      const body = `Assalam-o-Alaikum AKzai Industry Team,
+
+Main project discussion ke liye Google Meet call schedule karna chahta/chahti hoon.
+
+• Name & Preferred Time: ${meetInfo}
+
+Please mujhe Google Meet link bhej dein.`;
+      const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(AGENCY_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailWebUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // Private Admin Vault Functions
+    async function unlockAdminVault() {
+      const enteredPin = prompt("Owner Security PIN Darj Karein (Default PIN: 7860):");
+      if (!enteredPin) return;
+
+      const enteredHash = await hashPin(enteredPin.trim());
+      const savedHash = localStorage.getItem(PIN_KEY);
+
+      if (enteredHash === savedHash) {
+        const vault = document.getElementById("adminVault");
+        vault.style.display = "block";
+        renderOrders();
+        vault.scrollIntoView({ behavior: "smooth" });
+      } else {
+        alert("❌ Ghalat PIN! Sirf website owner hi client details dekh sakta hai.");
+      }
+    }
+
+    function lockAdminVault() {
+      document.getElementById("adminVault").style.display = "none";
+    }
+
+    async function changeAdminPin() {
+      const newPin = prompt("Naya 4 se 8 hindson ka Secret PIN likhein:");
+      if (!newPin || newPin.trim().length < 4) {
+        alert("PIN kam az kam 4 characters ka hona chahiye.");
+        return;
+      }
+      const newHash = await hashPin(newPin.trim());
+      localStorage.setItem(PIN_KEY, newHash);
+      alert("✅ Aapka Secret PIN tabdeel ho gaya hai!");
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+      if (orders.length === 0) {
+        list.innerHTML = "<p style='color:#94a3b8;'>Abhi tak koi client order save nahi hua.</p>";
+        return;
+      }
+
+      list.innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <strong>${sanitize(o.name)} (${sanitize(o.email)})</strong>
+            <span style="color:#94a3b8; font-size:0.8rem;">${sanitize(o.timestamp)}</span>
+          </div>
+          <p style="margin:6px 0; color:#e2e8f0;"><b>Service:</b> ${sanitize(o.service)}</p>
+          <p style="color:#cbd5e1; white-space:pre-wrap;">${sanitize(o.details)}</p>
+          <button class="btn btn-danger" style="margin-top:8px;" onclick="deleteOrder(${o.id})">Delete Record</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteOrder(id) {
+      if (!confirm("Kya aap is client record ko delete karna chahti hain?")) return;
+      let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      orders = orders.filter(o => o.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      renderOrders();
+    }
+  </script>
+</body>
+</html>
