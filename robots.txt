@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shariqkhanzada71-sudo.github.io/Akzai-industry-.com/sitemap.xml
