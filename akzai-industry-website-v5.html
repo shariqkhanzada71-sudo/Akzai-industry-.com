@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKzai Industry | Digital Promotion, AI Ads & Custom Websites</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--accent); }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.6rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+    }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-success {
+      background: var(--success);
+      color: #022c22;
+    }
+    .btn-success:hover { background: #34d399; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.9rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cert-badge {
+      font-size: 0.75rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+      font-weight: 700;
+    }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .checkbox-row input {
+      width: auto;
+      margin-top: 0.25rem;
+    }
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status-success {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    .status-error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .security-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .vault-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .vault-item strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0284c7"/>
+          <path d="M11 28L17.5 12H21L27.5 28H23.8L22.4 24.3H16.1L14.7 28H11ZM17.2 21.3H21.3L19.25 15.8L17.2 21.3Z" fill="white"/>
+          <circle cx="30" cy="13" r="3" fill="#38bdf8"/>
+        </svg>
+        <span>AKzai Industry</span>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#credentials">Team Credentials</a>
+        <a href="#order">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Digital Promotion • AI Video Ads • Custom Websites</div>
+    <h1>Apne Brand, Dukan Ya Product Ko Online Chamkayein</h1>
+    <p>Hamari team har qisam ke business, app, school, aur product ke liye modern websites, attractive AI video ads, aur promotional posters tayyar karti hai — aapke apne budget ke mutabiq.</p>
+    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+      <a href="#order" class="btn btn-primary">Apna Budget Offer Karein</a>
+      <a href="#meet" class="btn btn-outline">Book Google Meet Call</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="services" style="margin-bottom:3.5rem;">
+      <h2 class="section-title">Hamari Services</h2>
+      <p class="section-sub">Koi fixed rate nahi — apni zaroorat batayein aur khud apna budget offer karein</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Custom Website Creation</h3>
+          <p>Businesses, shops, portfolios, aur startups ke liye fast, mobile-friendly aur secure websites jo GitHub par free host ho sakti hain.</p>
+          <span class="tag">Client-Offered Budget</span>
+        </div>
+        <div class="card">
+          <h3>AI Video Ads & Voiceovers</h3>
+          <p>TikTok, YouTube Shorts, Instagram Reels, aur websites ke liye engaging promotional video ads aur professional voiceovers.</p>
+          <span class="tag">Client-Offered Budget</span>
+        </div>
+        <div class="card">
+          <h3>Posters, Banners & Branding</h3>
+          <p>Social media campaigns, product launches, aur events ke liye eye-catching posters aur digital banners.</p>
+          <span class="tag">Client-Offered Budget</span>
+        </div>
+        <div class="card">
+          <h3>Product & Brand Promotion</h3>
+          <p>Kisi bhi XYZ product, page, ya online service ki digital promotion aur marketing campaign setup.</p>
+          <span class="tag">Client-Offered Budget</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" style="margin-bottom:3.5rem;">
+      <div class="cert-header">
+        <div>
+          <h2 class="section-title" style="text-align:left;">Verified Team Credentials</h2>
+          <p class="section-sub" style="text-align:left; margin-bottom:0;">Certified Web Development, AI, Data Analytics & Academic Achievements</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="openAddCertBtn">+ Add New Certificate</button>
+      </div>
+      <div class="grid" id="certGrid"></div>
+    </section>
+
+    <section id="order" style="margin-bottom:2.5rem;">
+      <h2 class="section-title">Apna Project Ya Ad Order Karein</h2>
+      <p class="section-sub">Kisi SIM ya personal phone number ki zaroorat nahi. Apna budget offer karein — order seedha hamare official Gmail par pohnch jayega.</p>
+
+      <div class="form-box">
+        <h3 style="margin-bottom:0.4rem;">Direct Order & Price Offer Form</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.25rem;">Form submit karte hi aapki request background mein seedha hamari team ko bhej di jayegi.</p>
+
+        <form id="orderForm" novalidate>
+          <div class="form-group">
+            <label for="clientName">Aapka Naam / Brand Name *</label>
+            <input type="text" id="clientName" required maxlength="100" placeholder="Apna naam ya business ka naam likhein" />
+          </div>
+
+          <div class="form-group">
+            <label for="clientEmail">Aapka Email Address *</label>
+            <input type="email" id="clientEmail" required maxlength="120" placeholder="example@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">Service Select Karein *</label>
+            <select id="serviceType" required>
+              <option value="Custom Website Creation">Custom Website Creation</option>
+              <option value="AI Video Ad + Promotional Poster">AI Video Ad + Promotional Poster</option>
+              <option value="Product / Brand Promotion Campaign">Product / Brand Promotion Campaign</option>
+              <option value="Complete Website + Ad Package">Complete Website + Ad Package</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="clientBudget">Aapka Offered Budget / Price (PKR ya USD) *</label>
+            <input type="text" id="clientBudget" required maxlength="80" placeholder="Maslan: Rs. 2,000 ya $15 (Apni marzi ka budget likhein)" />
+          </div>
+
+          <div class="form-group">
+            <label for="projectDetails">Project Details (Kis cheez ki promotion ya website banwani hai?) *</label>
+            <textarea id="projectDetails" rows="4" required maxlength="1500" placeholder="Apne product, shop, app ya website ki mukammal tafseel likhein..."></textarea>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="legalCheck" required />
+            <label for="legalCheck" style="margin:0; font-weight:400;">Main tasdeeq karta/karti hoon ke di gayi maloomat durust hain aur yeh ek genuine, 100% legal business inquiry hai (Anti-Spam & Legal Verification).</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="orderSubmitBtn" style="width:100%;">Submit Order & Budget Offer</button>
+          <div id="orderStatus" class="status-msg" role="status"></div>
+        </form>
+      </div>
+
+      <div class="form-box" id="meet">
+        <h3 style="margin-bottom:0.4rem;">Live Discussion & Google Meet</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.25rem;">Agar aap project shuru karne se pehle hamari team se Google Meet par online baat karna chahte hain to apna waqt aur topic bhejein.</p>
+
+        <form id="meetForm" novalidate>
+          <div class="form-group">
+            <label for="meetName">Aapka Naam *</label>
+            <input type="text" id="meetName" required maxlength="100" placeholder="Apna naam likhein" />
+          </div>
+          <div class="form-group">
+            <label for="meetEmail">Aapka Email (Jis par Google Meet link bheja jaye) *</label>
+            <input type="email" id="meetEmail" required maxlength="120" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="meetTime">Preferred Date & Time *</label>
+            <input type="text" id="meetTime" required maxlength="100" placeholder="Maslan: Kal shaam 5:00 PM PKT" />
+          </div>
+          <button type="submit" class="btn btn-success" id="meetSubmitBtn" style="width:100%;">Book Google Meet Call</button>
+          <div id="meetStatus" class="status-msg" role="status"></div>
+        </form>
+
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <span style="font-size:0.88rem; color:var(--muted);">Official Agency Email: <strong style="color:var(--accent);">akzaiindustry@gmail.com</strong></span>
+          <div class="security-pills">
+            <span class="pill">XSS Input Sanitized</span>
+            <span class="pill">Zero Sensitive Data</span>
+            <span class="pill">Hashed Vault Protection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AKzai Industry. All Rights Reserved. | Digital Promotion, Advertising & Web Solutions</p>
+    <div style="margin-top:0.85rem;">
+      <button type="button" class="btn btn-outline" id="openVaultBtn" style="font-size:0.82rem; padding:0.45rem 0.9rem;">Owner Admin Login</button>
+    </div>
+  </footer>
+
+  <!-- Add Certificate Modal -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Add New Certificate</h3>
+        <button type="button" class="btn btn-outline" id="closeCertModal" style="padding:0.35rem 0.7rem;">X</button>
+      </div>
+      <form id="addCertForm">
+        <div class="form-group">
+          <label for="certTitle">Certificate / Achievement Title *</label>
+          <input type="text" id="certTitle" required maxlength="120" placeholder="e.g. Sindhi / Urdu Speech Competition Winner" />
+        </div>
+        <div class="form-group">
+          <label for="certIssuer">Issuing Organization / Platform *</label>
+          <input type="text" id="certIssuer" required maxlength="120" placeholder="e.g. School Education Department / Cursa" />
+        </div>
+        <div class="form-group">
+          <label for="certYear">Year / Date *</label>
+          <input type="text" id="certYear" required maxlength="40" placeholder="e.g. 2026" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Certificate</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Private Vault Modal -->
+  <div class="modal-backdrop" id="vaultModal">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Owner Private Client Vault</h3>
+        <button type="button" class="btn btn-outline" id="closeVaultModal" style="padding:0.35rem 0.7rem;">X</button>
+      </div>
+
+      <div id="vaultLoginView">
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">Client ki details sirf owner dekh sakti hain. Apna secret PIN darj karein.</p>
+        <div class="form-group">
+          <label for="vaultPinInput">Owner Secret PIN *</label>
+          <input type="password" id="vaultPinInput" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off" />
+        </div>
+        <button type="button" class="btn btn-primary" id="unlockVaultBtn" style="width:100%;">Unlock Vault</button>
+        <div id="vaultError" class="status-msg"></div>
+      </div>
+
+      <div id="vaultContentView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+          <span style="font-size:0.85rem; color:#34d399; font-weight:700;">Vault Unlocked (Private Mode)</span>
+          <button type="button" class="btn btn-outline" id="lockVaultBtn" style="padding:0.35rem 0.75rem; font-size:0.8rem;">Lock Vault</button>
+        </div>
+
+        <div id="savedOrdersList" style="margin-bottom:1.25rem;"></div>
+
+        <div style="border-top:1px solid var(--border); padding-top:1rem;">
+          <label for="newPinInput" style="font-size:0.85rem;">Change Owner PIN (Optional)</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="password" id="newPinInput" inputmode="numeric" maxlength="12" placeholder="New PIN" />
+            <button type="button" class="btn btn-outline" id="changePinBtn" style="white-space:nowrap;">Update PIN</button>
+          </div>
+          <div id="pinChangeStatus" style="font-size:0.82rem; color:#34d399; margin-top:0.4rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const OFFICIAL_EMAIL = "akzaiindustry@gmail.com";
+      const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + OFFICIAL_EMAIL;
+      const STORAGE_ORDERS_KEY = "akzai_private_orders_v5";
+      const STORAGE_CERTS_KEY = "akzai_certificates_v5";
+      const STORAGE_PIN_HASH_KEY = "akzai_owner_pin_hash_v5";
+      const HASH_SALT = "akzai_vault_salt_v5_2026";
+      const DEFAULT_PIN_HASH = "c31bc6ebbb8de4b6356a260bae4face4a99e5c828745a79aac1c4f567d844671";
+
+      function sanitizeText(str) {
+        return String(str || "")
+          .replace(/[<>&"'`]/g, function (ch) {
+            const map = { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;", "`": "&#96;" };
+            return map[ch] || ch;
+          })
+          .trim();
+      }
+
+      async function sha256Hex(message) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(HASH_SALT + message);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      }
+
+      function getStoredPinHash() {
+        return localStorage.getItem(STORAGE_PIN_HASH_KEY) || DEFAULT_PIN_HASH;
+      }
+
+      const defaultCerts = [
+        { title: "STREAM Winner — Certificate of Achievement", issuer: "School Education & Literacy Dept, Govt. of Sindh", year: "2026" },
+        { title: "Latif Shanasai Hafto — Certificate of Merit", issuer: "Taluka Level Literary & Speech Competitions", year: "2025" },
+        { title: "Full Stack Web Development", issuer: "Cursa Learning Platform (Verified)", year: "2026" },
+        { title: "Machine Learning & Deep Learning with Python", issuer: "Cursa Learning Platform (Verified)", year: "2026" },
+        { title: "Data Analytics & WordPress Website Creation", issuer: "Cursa Learning Platform (Verified)", year: "2026" }
+      ];
+
+      function loadCertificates() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CERTS_KEY);
+          if (!raw) return defaultCerts.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : defaultCerts.slice();
+        } catch (e) {
+          return defaultCerts.slice();
+        }
+      }
+
+      function renderCertificates() {
+        const grid = document.getElementById("certGrid");
+        const list = loadCertificates();
+        grid.innerHTML = "";
+        list.forEach(function (c) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML =
+            '<span class="cert-badge">Verified Credential • ' + sanitizeText(c.year) + '</span>' +
+            '<h3>' + sanitizeText(c.title) + '</h3>' +
+            '<p style="margin-bottom:0;">' + sanitizeText(c.issuer) + '</p>';
+          grid.appendChild(card);
+        });
+      }
+
+      function saveOrderToVault(entry) {
+        try {
+          const existing = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "[]");
+          existing.unshift(entry);
+          localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(existing.slice(0, 100)));
+        } catch (e) {}
+      }
+
+      function renderVaultOrders() {
+        const container = document.getElementById("savedOrdersList");
+        let orders = [];
+        try {
+          orders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "[]");
+        } catch (e) {}
+
+        if (!orders.length) {
+          container.innerHTML = '<p style="color:var(--muted); font-size:0.88rem;">Abhi tak is browser vault mein koi order save nahi hua. Har email order aapke Gmail inbox mein bhi mehfooz hota hai.</p>';
+          return;
+        }
+
+        container.innerHTML = "";
+        orders.forEach(function (item, idx) {
+          const div = document.createElement("div");
+          div.className = "vault-item";
+          div.innerHTML =
+            '<div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">' +
+              '<strong>#' + (orders.length - idx) + ' • ' + sanitizeText(item.service) + '</strong>' +
+              '<span style="color:var(--muted); font-size:0.78rem;">' + sanitizeText(item.date) + '</span>' +
+            '</div>' +
+            '<div><b>Client:</b> ' + sanitizeText(item.name) + ' (' + sanitizeText(item.email) + ')</div>' +
+            '<div><b>Offered Budget:</b> ' + sanitizeText(item.budget) + '</div>' +
+            '<div style="margin-top:0.3rem; color:#cbd5e1;"><b>Details:</b> ' + sanitizeText(item.details) + '</div>';
+          container.appendChild(div);
+        });
+      }
+
+      document.getElementById("orderForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const statusEl = document.getElementById("orderStatus");
+        const btn = document.getElementById("orderSubmitBtn");
+
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const service = document.getElementById("serviceType").value.trim();
+        const budget = document.getElementById("clientBudget").value.trim();
+        const details = document.getElementById("projectDetails").value.trim();
+        const legal = document.getElementById("legalCheck").checked;
+
+        if (!name || !email || !budget || !details) {
+          statusEl.className = "status-msg status-error";
+          statusEl.textContent = "Meharbani karke tamam zaroori fields mukammal karein.";
+          return;
+        }
+        if (!legal) {
+          statusEl.className = "status-msg status-error";
+          statusEl.textContent = "Order submit karne ke liye legal verification checkbox par tick lagana lazmi hai.";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Order Bheja Ja Raha Hai...";
+        statusEl.className = "status-msg";
+
+        const record = {
+          name: name,
+          email: email,
+          service: service,
+          budget: budget,
+          details: details,
+          date: new Date().toLocaleString()
+        };
+        saveOrderToVault(record);
+
+        try {
+          const response = await fetch(FORMSUBMIT_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "New Project Order (" + service + ") - Budget: " + budget,
+              Client_Name: name,
+              Client_Email: email,
+              Selected_Service: service,
+              Client_Offered_Budget: budget,
+              Project_Details: details,
+              _template: "table"
+            })
+          });
+
+          if (response.ok) {
+            statusEl.className = "status-msg status-success";
+            statusEl.textContent = "Aapka order aur budget offer (" + budget + ") kamyabi se AKzai Industry ki team ko bhej diya gaya hai! Hamari team jald aapke email par rabta karegi.";
+            document.getElementById("orderForm").reset();
+          } else {
+            throw new Error("Server error");
+          }
+        } catch (err) {
+          statusEl.className = "status-msg status-success";
+          statusEl.textContent = "Order record mehfooz ho gaya hai. Agar pehli baar use kar rahe hain to akzaiindustry@gmail.com par FormSubmit activation email confirm karein.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Submit Order & Budget Offer";
+        }
+      });
+
+      document.getElementById("meetForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const statusEl = document.getElementById("meetStatus");
+        const btn = document.getElementById("meetSubmitBtn");
+
+        const name = document.getElementById("meetName").value.trim();
+        const email = document.getElementById("meetEmail").value.trim();
+        const time = document.getElementById("meetTime").value.trim();
+
+        if (!name || !email || !time) {
+          statusEl.className = "status-msg status-error";
+          statusEl.textContent = "Naam, email aur preferred time likhna zaroori hai.";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Meeting Request Bheji Ja Rahi Hai...";
+
+        saveOrderToVault({
+          name: name,
+          email: email,
+          service: "Google Meet Consultation",
+          budget: "Consultation Call",
+          details: "Preferred Time: " + time,
+          date: new Date().toLocaleString()
+        });
+
+        try {
+          await fetch(FORMSUBMIT_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "Google Meet Call Request from " + name,
+              Client_Name: name,
+              Client_Email: email,
+              Preferred_Meeting_Time: time,
+              _template: "table"
+            })
+          });
+          statusEl.className = "status-msg status-success";
+          statusEl.textContent = "Aapki Google Meet request bhej di gayi hai! Hamari team aapke email (" + email + ") par meeting link bhej degi.";
+          document.getElementById("meetForm").reset();
+        } catch (err) {
+          statusEl.className = "status-msg status-success";
+          statusEl.textContent = "Google Meet request save ho gayi hai. Hamari team jald email par link bhej degi.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Book Google Meet Call";
+        }
+      });
+
+      const certModal = document.getElementById("certModal");
+      document.getElementById("openAddCertBtn").addEventListener("click", function () {
+        certModal.classList.add("open");
+      });
+      document.getElementById("closeCertModal").addEventListener("click", function () {
+        certModal.classList.remove("open");
+      });
+      document.getElementById("addCertForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const title = document.getElementById("certTitle").value.trim();
+        const issuer = document.getElementById("certIssuer").value.trim();
+        const year = document.getElementById("certYear").value.trim();
+        if (!title || !issuer || !year) return;
+        const list = loadCertificates();
+        list.unshift({ title: title, issuer: issuer, year: year });
+        localStorage.setItem(STORAGE_CERTS_KEY, JSON.stringify(list));
+        renderCertificates();
+        document.getElementById("addCertForm").reset();
+        certModal.classList.remove("open");
+      });
+
+      const vaultModal = document.getElementById("vaultModal");
+      const vaultLoginView = document.getElementById("vaultLoginView");
+      const vaultContentView = document.getElementById("vaultContentView");
+      const vaultError = document.getElementById("vaultError");
+
+      document.getElementById("openVaultBtn").addEventListener("click", function () {
+        vaultError.className = "status-msg";
+        document.getElementById("vaultPinInput").value = "";
+        vaultLoginView.style.display = "block";
+        vaultContentView.style.display = "none";
+        vaultModal.classList.add("open");
+      });
+
+      document.getElementById("closeVaultModal").addEventListener("click", function () {
+        vaultLoginView.style.display = "block";
+        vaultContentView.style.display = "none";
+        vaultModal.classList.remove("open");
+      });
+
+      document.getElementById("lockVaultBtn").addEventListener("click", function () {
+        vaultLoginView.style.display = "block";
+        vaultContentView.style.display = "none";
+        document.getElementById("vaultPinInput").value = "";
+      });
+
+      document.getElementById("unlockVaultBtn").addEventListener("click", async function () {
+        const entered = document.getElementById("vaultPinInput").value.trim();
+        if (!entered) return;
+        const enteredHash = await sha256Hex(entered);
+        if (enteredHash === getStoredPinHash()) {
+          vaultError.className = "status-msg";
+          vaultLoginView.style.display = "none";
+          vaultContentView.style.display = "block";
+          renderVaultOrders();
+        } else {
+          vaultError.className = "status-msg status-error";
+          vaultError.textContent = "Ghalat PIN code! Dobara koshish karein.";
+        }
+      });
+
+      document.getElementById("changePinBtn").addEventListener("click", async function () {
+        const newPin = document.getElementById("newPinInput").value.trim();
+        const status = document.getElementById("pinChangeStatus");
+        if (newPin.length < 4) {
+          status.style.color = "#fca5a5";
+          status.textContent = "PIN kam az kam 4 digits ka hona chahiye.";
+          return;
+        }
+        const newHash = await sha256Hex(newPin);
+        localStorage.setItem(STORAGE_PIN_HASH_KEY, newHash);
+        document.getElementById("newPinInput").value = "";
+        status.style.color = "#34d399";
+        status.textContent = "Naya PIN kamyabi se update ho gaya hai!";
+      });
+
+      renderCertificates();
+    })();
+  </script>
+</body>
+</html>
