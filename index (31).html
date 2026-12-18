@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AKzai Studio — Video Ads, Demos &amp; Web</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131d31;
+      --surface-alt: #1b2944;
+      --text: #eef3fb;
+      --muted: #9eb0cc;
+      --accent: #2dd4bf;
+      --accent-dark: #09221f;
+      --border: #253553;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #080d18;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 16px; font-size: 0.93rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 62px 0 48px; text-align: center; }
+    .tag {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 650px; margin: 0 auto 26px; font-size: 1.02rem; }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.62rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .pill {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.79rem;
+      color: var(--accent);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .video-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #060a12;
+      margin-bottom: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-box video,
+    .video-box iframe,
+    .video-box canvas {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+    .cert-meta { color: var(--muted); font-size: 0.86rem; margin-top: 6px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 22px;
+    }
+    label { display: block; font-size: 0.88rem; margin: 12px 0 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 0.85rem; color: var(--muted); }
+    .check-row input { width: auto; margin-top: 4px; }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 22px;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    code { color: var(--accent); font-size: 0.83rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">AKzai <span>Studio</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#demos">Demo Ads</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#offer">Budget Offer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top: none;">
+      <span class="tag">Public Demo Ads &bull; Custom Quote</span>
+      <h1>Apne Karobar Ke Liye Video Ads Aur Websites</h1>
+      <p class="lead">
+        Pehle hamare public demo video ads dekhein, phir apna ibtidai budget bhejein. Final rate email ya online call discussion ke baad tay hota hai.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#demos">Demo Videos Dekhein</a>
+        <a class="btn btn-secondary" href="#offer">Budget Offer Bhejein</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <p class="sub">Har project ka rate discussion ke baad final hota hai.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Short Video Ads</h3>
+          <p>Reels, Shorts, aur TikTok ke liye voiceover aur motion captions ke sath promo ads.</p>
+          <span class="pill">Quote After Discussion</span>
+        </article>
+        <article class="card">
+          <h3>Custom Websites</h3>
+          <p>Dukan, brand, aur portfolio ke liye tez aur mobile-friendly websites.</p>
+          <span class="pill">Quote After Discussion</span>
+        </article>
+        <article class="card">
+          <h3>Posters &amp; Branding</h3>
+          <p>Product launch aur social campaigns ke liye banners aur ad creatives.</p>
+          <span class="pill">Quote After Discussion</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="demos">
+      <h2>Demo Video Ads (Sab Visitors Ke Liye)</h2>
+      <p class="sub">Yeh demo reel previews seedhe HTML file mein chalte hain. Apni asli MP4 ya YouTube video lagane ke liye neeche <code>PUBLIC_DEMO_ADS</code> mein link paste karein.</p>
+      <div id="demo-grid" class="grid"></div>
+    </section>
+
+    <section id="certificates">
+      <h2>Public Certificates</h2>
+      <p class="sub">Yeh certificates har visitor ko bina kisi login ke nazar aate hain.</p>
+      <div id="cert-grid" class="grid"></div>
+    </section>
+
+    <section id="offer">
+      <h2>Budget Offer &amp; Online Call</h2>
+      <p class="sub">Forms seedhe FormSubmit service ke zariye <strong>akzaiindustry@gmail.com</strong> par POST hote hain (client ki email app kholne ki zaroorat nahi).</p>
+      <div class="two-col">
+        <form class="card" action="https://formsubmit.co/akzaiindustry@gmail.com" method="POST">
+          <h3>Project Budget Offer Bhejein</h3>
+          <input type="hidden" name="_subject" value="New Budget Offer - AKzai Studio">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
+          <label for="client-name">Naam ya Brand</label>
+          <input id="client-name" name="Brand_Name" type="text" required placeholder="Maslan: Bilal Traders">
+
+          <label for="client-email">Aapka Email Address</label>
+          <input id="client-email" name="email" type="email" required placeholder="name@example.com">
+
+          <label for="service-type">Service Chunein</label>
+          <select id="service-type" name="Service">
+            <option value="Short Video Ad">Short Video Ad</option>
+            <option value="Custom Website">Custom Website</option>
+            <option value="Poster & Branding">Poster &amp; Branding</option>
+            <option value="Full Promo Bundle">Full Promo Bundle</option>
+          </select>
+
+          <label for="offer-amount">Aapka Andazan Budget (PKR ya USD)</label>
+          <input id="offer-amount" name="Offered_Budget" type="text" required placeholder="Maslan: 15,000 PKR ya 60 USD">
+
+          <label for="brief">Project Ki Tafseel</label>
+          <textarea id="brief" name="Project_Details" required placeholder="Kis product ya business ke liye ad ya site chahiye?"></textarea>
+
+          <label class="check-row">
+            <input type="checkbox" required>
+            <span>Yeh ibtidai budget offer hai. Final rate aur scope discussion ke baad tay hoga.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Offer Seedha Send Karein</button>
+          <div class="note">
+            Pehli dafa test submit karne par FormSubmit <code>akzaiindustry@gmail.com</code> par ek activation email bhejega. Us mein <strong>Activate Form</strong> dabate hi saare future orders automatic inbox mein aane lagenge.
+          </div>
+        </form>
+
+        <form class="card" action="https://formsubmit.co/akzaiindustry@gmail.com" method="POST">
+          <h3>Online Call Request</h3>
+          <input type="hidden" name="_subject" value="Online Call Request - AKzai Studio">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
+          <label for="call-name">Aapka Naam</label>
+          <input id="call-name" name="Name" type="text" required placeholder="Aapka naam">
+
+          <label for="call-email">Email Address</label>
+          <input id="call-email" name="email" type="email" required placeholder="name@example.com">
+
+          <label for="call-slot">Pasandeeda Din Aur Waqt</label>
+          <input id="call-slot" name="Preferred_Slot" type="text" required placeholder="Maslan: Peer sham 7 baje PKT">
+
+          <button class="btn btn-secondary" type="submit" style="margin-top: 16px;">Call Request Send Karein</button>
+          <div class="note">
+            Apni asli video lagane ke liye MP4 file repo mein upload karke <code>PUBLIC_DEMO_ADS</code> mein <code>type: "mp4"</code> aur <code>src: "demo1.mp4"</code> likh dein, ya YouTube embed link ke liye <code>type: "iframe"</code> use karein.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      AKzai Studio &bull; Official Email: akzaiindustry@gmail.com
+    </div>
+  </footer>
+
+  <script>
+    const PUBLIC_DEMO_ADS = [
+      {
+        title: "Product Flash Sale Reel",
+        tag: "15s Social Ad Demo",
+        type: "reel",
+        headline: "50% OFF LAUNCH",
+        subline: "Fast hook • Bold captions • Call to action",
+        accent: "#2dd4bf"
+      },
+      {
+        title: "Local Shop Promo Video",
+        tag: "20s Story Ad Demo",
+        type: "reel",
+        headline: "FRESH STOCK LIVE",
+        subline: "Smooth zoom • Price badge • Order link",
+        accent: "#38bdf8"
+      },
+      {
+        title: "App & Website Teaser",
+        tag: "15s Brand Ad Demo",
+        type: "reel",
+        headline: "LAUNCH ONLINE TODAY",
+        subline: "Mobile view • Clean pacing • Voiceover ready",
+        accent: "#f59e0b"
+      }
+    ];
+
+    const PUBLIC_CERTIFICATES = [
+      {
+        title: "Frontend Web Foundations",
+        issuer: "Verified Course Record",
+        year: "2025"
+      },
+      {
+        title: "Short-Form Video Production",
+        issuer: "Creative Media Track",
+        year: "2025"
+      },
+      {
+        title: "Digital Campaign Analytics",
+        issuer: "Marketing Skills Record",
+        year: "2026"
+      }
+    ];
+
+    function startReelCanvas(canvas, item, seed) {
+      const ctx = canvas.getContext("2d");
+      canvas.width = 640;
+      canvas.height = 360;
+
+      function draw(now) {
+        const t = (now * 0.001 + seed) % 6;
+        const progress = t / 6;
+
+        ctx.fillStyle = "#08101f";
+        ctx.fillRect(0, 0, 640, 360);
+
+        const glowX = 120 + Math.sin(t * 1.4) * 90 + progress * 220;
+        const grad = ctx.createRadialGradient(glowX, 180, 20, glowX, 180, 240);
+        grad.addColorStop(0, item.accent + "44");
+        grad.addColorStop(1, "transparent");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 360);
+
+        ctx.strokeStyle = item.accent;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(26, 26, 588, 308);
+
+        ctx.fillStyle = item.accent;
+        ctx.font = "600 18px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("DEMO AD PREVIEW", 320, 118);
+
+        const pulse = 1 + Math.sin(t * 4) * 0.03;
+        ctx.save();
+        ctx.translate(320, 185);
+        ctx.scale(pulse, pulse);
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "800 40px system-ui, sans-serif";
+        ctx.fillText(item.headline, 0, 0);
+        ctx.restore();
+
+        ctx.fillStyle = "#b6c6de";
+        ctx.font = "500 19px system-ui, sans-serif";
+        ctx.fillText(item.subline, 320, 236);
+
+        ctx.fillStyle = "#1e2d48";
+        ctx.fillRect(70, 294, 500, 8);
+        ctx.fillStyle = item.accent;
+        ctx.fillRect(70, 294, 500 * progress, 8);
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    function renderDemos() {
+      const grid = document.getElementById("demo-grid");
+      grid.innerHTML = "";
+      PUBLIC_DEMO_ADS.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const box = document.createElement("div");
+        box.className = "video-box";
+
+        if (item.type === "mp4" && item.src) {
+          const video = document.createElement("video");
+          video.src = item.src;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "metadata";
+          box.appendChild(video);
+        } else if (item.type === "iframe" && item.src) {
+          const frame = document.createElement("iframe");
+          frame.src = item.src;
+          frame.allowFullscreen = true;
+          box.appendChild(frame);
+        } else {
+          const canvas = document.createElement("canvas");
+          box.appendChild(canvas);
+          startReelCanvas(canvas, item, index * 1.7);
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const badge = document.createElement("span");
+        badge.className = "pill";
+        badge.textContent = item.tag;
+
+        card.appendChild(box);
+        card.appendChild(heading);
+        card.appendChild(badge);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCertificates() {
+      const grid = document.getElementById("cert-grid");
+      grid.innerHTML = "";
+      PUBLIC_CERTIFICATES.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const meta = document.createElement("p");
+        meta.className = "cert-meta";
+        meta.textContent = item.issuer + " (" + item.year + ")";
+
+        const badge = document.createElement("span");
+        badge.className = "pill";
+        badge.textContent = "Visible to All Visitors";
+
+        card.appendChild(heading);
+        card.appendChild(meta);
+        card.appendChild(badge);
+        grid.appendChild(card);
+      });
+    }
+
+    renderDemos();
+    renderCertificates();
+  </script>
+</body>
+</html>
